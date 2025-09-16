@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معیارهای تشخیصی اختلال اسکیزوفرنی (DSM-5-TR)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Persian Font: Vazirmatn -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Vazirmatn', sans-serif;
+            background-color: #f7f5ff; /* Lighter Purple */
+            scroll-behavior: smooth;
+        }
+        .card-active {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(139, 92, 246, 0.1), 0 4px 6px -2px rgba(139, 92, 246, 0.05);
+            border-color: #a78bfa; /* Purple-400 */
+        }
+        #details-container {
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        #details-container.active {
+            max-height: 4000px; /* Large enough to fit content */
+            opacity: 1;
+            padding: 1.5rem;
+            margin-top: 2rem;
+            transform: translateY(0);
+        }
+        .readable-text {
+            line-height: 2;
+            font-size: 1.1rem;
+        }
+        .story-box {
+            background: linear-gradient(135deg, #f5f3ff 0%, #ede9fe 100%);
+            border-right: 5px solid #8b5cf6;
+        }
+        /* Quiz Styles */
+        .quiz-option {
+            transition: all 0.2s ease-in-out;
+        }
+        .quiz-option.correct {
+            background-color: #d1fae5; /* Green-100 */
+            border-color: #10b981; /* Green-500 */
+            color: #065f46; /* Green-800 */
+        }
+        .quiz-option.incorrect {
+            background-color: #fee2e2; /* Red-100 */
+            border-color: #ef4444; /* Red-500 */
+            color: #991b1b; /* Red-800 */
+        }
+        .quiz-option:not([disabled]):hover {
+            background-color: #f5f3ff;
+            border-color: #8b5cf6;
+        }
+
+        /* Symptom Tab Styles */
+        .symptom-btn {
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+        .symptom-btn.active {
+            background-color: #8b5cf6; /* purple-500 */
+            color: white;
+            box-shadow: 0 4px 14px 0 rgba(139, 92, 246, 0.35);
+            transform: translateY(-2px);
+        }
+        .symptom-btn:not(.active) {
+            background-color: #f3f4f6; /* gray-100 */
+            color: #374151; /* gray-700 */
+            border-color: #e5e7eb; /* gray-200 */
+        }
+        .symptom-btn:not(.active):hover {
+            background-color: #e5e7eb; /* gray-200 */
+            border-color: #d1d5db; /* gray-300 */
+        }
+    </style>
+</head>
+<body class="bg-purple-50 text-gray-900">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-7xl">
+
+        <!-- Header Section -->
+        <header class="text-center mb-10 p-6 bg-white rounded-2xl shadow-lg">
+            <h1 class="text-4xl md:text-5xl text-purple-700 font-extrabold tracking-wide">معیارهای تشخیصی اختلال اسکیزوفرنی</h1>
+            <p class="text-2xl text-gray-500 mt-2">بر اساس DSM-5-TR</p>
+        </header>
+
+        <!-- Clickable Cards Section -->
+        <main class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4 md:gap-5">
+             <!-- Card A -->
+            <div class="card-item bg-white rounded-2xl shadow-md p-5 text-center cursor-pointer transition-all duration-300 border-2 border-transparent hover:shadow-xl hover:border-purple-300" data-index="0">
+                <div class="mx-auto bg-purple-100 rounded-full h-20 w-20 flex items-center justify-center">
+                    <svg class="h-10 w-10 text-purple-600"  fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+                </div>
+                <h3 class="text-xl text-purple-800 mt-4 font-bold">معیار A</h3>
+                <p class="text-gray-500 text-sm">علائم مشخصه</p>
+            </div>
+            <!-- Card B -->
+            <div class="card-item bg-white rounded-2xl shadow-md p-5 text-center cursor-pointer transition-all duration-300 border-2 border-transparent hover:shadow-xl hover:border-purple-300" data-index="1">
+                <div class="mx-auto bg-purple-100 rounded-full h-20 w-20 flex items-center justify-center">
+                   <svg class="h-10 w-10 text-purple-600"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2" />  <circle cx="8.5" cy="7" r="4" />  <line x1="20" y1="8" x2="20" y2="14" />  <line x1="23" y1="11" x2="17" y2="11" /></svg>
+                </div>
+                <h3 class="text-xl text-purple-800 mt-4 font-bold">معیار B</h3>
+                 <p class="text-gray-500 text-sm">اختلال عملکرد</p>
+            </div>
+            <!-- Card C -->
+            <div class="card-item bg-white rounded-2xl shadow-md p-5 text-center cursor-pointer transition-all duration-300 border-2 border-transparent hover:shadow-xl hover:border-purple-300" data-index="2">
+                 <div class="mx-auto bg-purple-100 rounded-full h-20 w-20 flex items-center justify-center">
+                    <svg class="h-10 w-10 text-purple-600"  fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                </div>
+                <h3 class="text-xl text-purple-800 mt-4 font-bold">معیار C</h3>
+                <p class="text-gray-500 text-sm">مدت زمان</p>
+            </div>
+            <!-- Card D -->
+            <div class="card-item bg-white rounded-2xl shadow-md p-5 text-center cursor-pointer transition-all duration-300 border-2 border-transparent hover:shadow-xl hover:border-purple-300" data-index="3">
+                 <div class="mx-auto bg-purple-100 rounded-full h-20 w-20 flex items-center justify-center">
+                    <svg class="h-10 w-10 text-purple-600"  width="24" height="24" viewBox="0 0 24 24" stroke-width="2" stroke="currentColor" fill="none" stroke-linecap="round" stroke-linejoin="round">  <path stroke="none" d="M0 0h24v24H0z"/>  <path d="M14 3v4a1 1 0 0 0 1 1h4" />  <path d="M17 21h-10a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2h7l5 5v11a2 2 0 0 1 -2 2z" />  <line x1="9" y1="14" x2="15" y2="8" /></svg>
+                </div>
+                <h3 class="text-xl text-purple-800 mt-4 font-bold">معیار D</h3>
+                <p class="text-gray-500 text-sm">رد سایر اختلالات</p>
+            </div>
+             <!-- Card E -->
+            <div class="card-item bg-white rounded-2xl shadow-md p-5 text-center cursor-pointer transition-all duration-300 border-2 border-transparent hover:shadow-xl hover:border-purple-300" data-index="4">
+                 <div class="mx-auto bg-purple-100 rounded-full h-20 w-20 flex items-center justify-center">
+                    <svg class="h-10 w-10 text-purple-600"  fill="none" viewBox="0 0 24 24" stroke="currentColor"> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+                </div>
+                <h3 class="text-xl text-purple-800 mt-4 font-bold">معیار E</h3>
+                <p class="text-gray-500 text-sm">رد مواد و بیماری</p>
+            </div>
+             <!-- Card F -->
+            <div class="card-item bg-white rounded-2xl shadow-md p-5 text-center cursor-pointer transition-all duration-300 border-2 border-transparent hover:shadow-xl hover:border-purple-300" data-index="5">
+                 <div class="mx-auto bg-purple-100 rounded-full h-20 w-20 flex items-center justify-center">
+                    <svg class="h-10 w-10 text-purple-600"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z" />  <path d="M15.5 8.5c-1.333 1.333-2.667 2-4 2s-2.667-.667-4-2" />  <path d="M8.5 15.5c-1.333-1.333 2.667-2 4-2s2.667.667 4 2" /></svg>
+                </div>
+                <h3 class="text-xl text-purple-800 mt-4 font-bold">معیار F</h3>
+                <p class="text-gray-500 text-sm">ارتباط با اوتیسم</p>
+            </div>
+        </main>
+        
+        <!-- Details Section (Initially Hidden) -->
+        <section id="details-container" class="bg-white rounded-2xl shadow-lg"></section>
+
+        <!-- Symptom Spectrum Section -->
+        <section class="mt-12">
+            <h2 class="text-3xl md:text-4xl text-purple-700 font-extrabold text-center mb-8">طیف علائم در اسکیزوفرنی</h2>
+            <div class="bg-white p-6 rounded-2xl shadow-lg">
+                <div class="flex flex-col md:flex-row gap-4">
+                    <!-- Positive Symptoms Button -->
+                    <button id="positive-symptoms-btn" class="symptom-btn flex-1 p-4 text-xl font-bold text-center rounded-lg">علائم مثبت (+)</button>
+                    <!-- Negative Symptoms Button -->
+                    <button id="negative-symptoms-btn" class="symptom-btn flex-1 p-4 text-xl font-bold text-center rounded-lg">علائم منفی (-)</button>
+                </div>
+                <div id="symptoms-display-area" class="mt-6 p-6 rounded-lg bg-gray-50 min-h-[200px]">
+                    <!-- Content will be injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Clinical Scenario Section -->
+        <section class="mt-12">
+             <h2 class="text-3xl md:text-4xl text-purple-700 font-extrabold text-center mb-8">سناریو بالینی واقعی</h2>
+             <div class="story-box p-6 md:p-8 rounded-2xl shadow-lg">
+                <h3 class="text-2xl font-bold text-purple-800">معرفی بیمار: "سارا"</h3>
+                <p class="readable-text mt-2 text-gray-700">یک دانشجوی ۲۱ ساله رشته هنر که توسط خانواده‌اش به دلیل "رفتارهای عجیب و غریب و افت تحصیلی شدید" به بخش اورژانس روانپزشکی آورده شده است.</p>
+                <hr class="my-6 border-purple-200">
+                <h3 class="text-2xl font-bold text-purple-800">شرح حال</h3>
+                <blockquote class="readable-text mt-2 text-gray-800 italic">
+                    <p>تغییرات در رفتار سارا از حدود ۸ ماه پیش شروع شد. او به تدریج از دوستانش فاصله گرفت (عدم تمایل به اجتماع) و نمراتش به شدت افت کرد (اختلال در عملکرد). در طی یک ماه گذشته، علائم او تشدید شده است. سارا معتقد است "موجودات بین‌بعدی" از طریق پریزهای برق با او ارتباط برقرار می‌کنند (هذیان عجیب) و "عوامل دولتی" قصد دزدیدن او را دارند (هذیان گزند و آسیب). او گاهی با کسی که در اتاق نیست صحبت می‌کند (توهم شنیداری). گفتار سارا اغلب نامفهوم و بی‌ربط است (گفتار آشفته) و به بهداشت شخصی خود بی‌توجه شده. چهره‌اش بی‌حالت است (کاهش ابراز هیجانی) و هیچ انگیزه‌ای برای انجام کارهای روزمره ندارد (بی‌ارادگی).</p>
+                </blockquote>
+                <hr class="my-6 border-purple-200">
+                <h3 class="text-2xl font-bold text-purple-800">تطبیق با معیارها و تشخیص نهایی</h3>
+                <p class="readable-text mt-2 text-gray-700">
+                    علائم سارا به وضوح با معیارهای DSM-5-TR مطابقت دارد: <br>
+                    <span class="font-bold">معیار A:</span> هذیان، توهم، گفتار آشفته و علائم منفی متعدد. <br>
+                    <span class="font-bold">معیار B:</span> اختلال شدید در عملکرد تحصیلی و اجتماعی. <br>
+                    <span class="font-bold">معیار C:</span> مدت زمان علائم بیش از ۶ ماه. <br>
+                    پس از رد سایر اختلالات (معیار D و E)، تشخیص <strong class="text-purple-600">اختلال اسکیزوفرنی</strong> برای او مطرح شده و برنامه درمانی آغاز می‌گردد.
+                </p>
+             </div>
+        </section>
+
+        <!-- Quiz Section -->
+        <section class="mt-12">
+            <h2 class="text-3xl md:text-4xl text-purple-700 font-extrabold text-center mb-8">دانش خود را بسنجید</h2>
+            <div id="quiz-container" class="bg-white p-6 md:p-8 rounded-2xl shadow-lg space-y-8">
+                <!-- Quiz questions will be injected here by JS -->
+            </div>
+            <div id="quiz-result-container" class="hidden mt-6 text-center bg-white p-6 rounded-2xl shadow-lg">
+                <p id="quiz-score" class="text-2xl font-bold text-purple-800"></p>
+                <button id="quiz-retry-btn" class="mt-4 px-6 py-2 bg-purple-600 text-white font-semibold rounded-lg hover:bg-purple-700 transition-colors">آزمون مجدد</button>
+            </div>
+        </section>
+
+    </div>
+
+    <script>
+        const criteriaData = [
+            {
+                title: "معیار A: علائم مشخصه",
+                content: `
+                    <p class="readable-text">فرد باید حداقل دو مورد از علائم زیر را تجربه کند که هر کدام برای بخش قابل توجهی از زمان در طی یک دوره یک ماهه (یا کمتر در صورت درمان موفقیت آمیز) وجود داشته باشد. حداقل یکی از این موارد باید (۱)، (۲) یا (۳) باشد.</p>
+                    <ul class="space-y-6 mt-6 readable-text">
+                        <li class="flex items-start"><span class="ml-4 text-purple-600"><svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span><span><strong>۱. هذیان‌ها (Delusions):</strong> باورهای غلط و ثابتی که با وجود شواهد متناقض، فرد به آن‌ها پایبند است.</span></li>
+                        <li class="flex items-start"><span class="ml-4 text-purple-600"><svg class="h-8 w-8" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 10s2-4 4-4 5 2 8 2 4-4 4-4"/><path d="M1 16s2-4 4-4 5 2 8 2 4-4 4-4"/></svg></span><span><strong>۲. توهم‌ها (Hallucinations):</strong> تجربیات حسی بدون وجود محرک خارجی واقعی، مانند شنیدن صداها.</span></li>
+                        <li class="flex items-start"><span class="ml-4 text-purple-600"><svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg></span><span><strong>۳. گفتار آشفته (Disorganized Speech):</strong> مانند خارج شدن از موضوع یا "سالاد کلمات".</span></li>
+                        <li class="flex items-start"><span class="ml-4 text-purple-600"><svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15.232 5.232l3.536 3.536m-2.036-5.036a2.5 2.5 0 113.536 3.536L6.5 21.036H3v-3.572L16.732 3.732z"/></svg></span><span><strong>۴. رفتار بسیار آشفته یا کاتاتونیک:</strong> از رفتارهای نابجا و کودکانه تا کاهش شدید واکنش به محیط.</span></li>
+                        <li class="flex items-start"><span class="ml-4 text-purple-600"><svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg></span><span><strong>۵. علائم منفی (Negative Symptoms):</strong> "فقدان" عملکردهای طبیعی مانند بی‌ارادگی یا کاهش ابراز هیجانی.</span></li>
+                    </ul>
+                `
+            },
+            {
+                title: "معیار B: اختلال در عملکرد اجتماعی/شغلی",
+                content: `<p class="readable-text">از زمان شروع اختلال، سطح عملکرد فرد در یک یا چند زمینه اصلی زندگی مانند کار، روابط بین فردی یا مراقبت از خود، به طور قابل توجهی پایین‌تر از سطح قبل از شروع بیماری است. این افت عملکرد یک جزء کلیدی برای تشخیص است و نشان می‌دهد که بیماری تأثیر مخربی بر زندگی واقعی فرد گذاشته است.</p>`
+            },
+            {
+                title: "معیار C: مدت زمان",
+                content: `<p class="readable-text">نشانه‌های مستمر اختلال باید حداقل به مدت <strong>۶ ماه</strong> ادامه داشته باشد. این دوره ۶ ماهه باید شامل حداقل <strong>۱ ماه</strong> از علائم معیار A (مرحله فعال) باشد. این دوره ممکن است شامل دوره‌هایی از علائم مقدماتی (prodromal) یا باقیمانده (residual) نیز باشد که در آن‌ها علائم خفیف‌تر هستند (مثلاً فقط علائم منفی یا باورهای عجیب).</p>`
+            },
+            {
+                title: "معیار D: رد کردن سایر اختلالات",
+                content: `<p class="readable-text">اختلال اسکیزوافکتیو و اختلال افسردگی یا دوقطبی با ویژگی‌های سایکوتیک رد شده‌اند. این معیار تضمین می‌کند که علائم سایکوتیک، ویژگی اصلی بیماری هستند و صرفاً بخشی از یک اختلال خلقی شدید نیستند. اگر دوره‌های خلقی (افسردگی یا مانیا) رخ داده‌اند، باید مدت زمان آن‌ها نسبت به کل دوره بیماری کوتاه باشد.</p>`
+            },
+            {
+                title: "معیار E: رد کردن اثرات مواد یا بیماری پزشکی",
+                content: `<p class="readable-text">این اختلال ناشی از اثرات فیزیولوژیکی مستقیم یک ماده (مانند سوء مصرف مواد مخدر، داروهای تجویزی) یا یک بیماری پزشکی دیگر نیست. برای مثال، برخی بیماری‌های عصبی یا متابولیک می‌توانند علائمی شبیه به سایکوز ایجاد کنند که باید قبل از تشخیص اسکیزوفرنی رد شوند.</p>`
+            },
+            {
+                title: "معیار F: ارتباط با اختلال طیف اوتیسم",
+                content: `<p class="readable-text">اگر فردی سابقه اختلال طیف اوتیسم یا اختلال ارتباطی با شروع در دوران کودکی داشته باشد، تشخیص اضافی اسکیزوفرنی تنها در صورتی داده می‌شود که هذیان‌ها یا توهمات برجسته، علاوه بر سایر علائم مورد نیاز اسکیزوفرنی، حداقل به مدت یک ماه به طور واضح وجود داشته باشند. این معیار به افتراق بین این دو اختلال پیچیده کمک می‌کند.</p>`
+            }
+        ];
+        
+        // --- Main Criteria Cards Logic ---
+        const cards = document.querySelectorAll('.card-item');
+        const detailsContainer = document.getElementById('details-container');
+        let activeCard = null;
+
+        cards.forEach(card => {
+            card.addEventListener('click', (e) => {
+                const clickedCard = e.currentTarget;
+                if (activeCard === clickedCard) {
+                    hideDetails(); return;
+                }
+                if (activeCard) activeCard.classList.remove('card-active');
+                activeCard = clickedCard;
+                activeCard.classList.add('card-active');
+                renderDetails(parseInt(clickedCard.dataset.index));
+            });
+        });
+        
+        function hideDetails() {
+            if (activeCard) {
+                activeCard.classList.remove('card-active');
+                activeCard = null;
+            }
+            detailsContainer.classList.remove('active');
+        }
+
+        function renderDetails(index) {
+            const data = criteriaData[index];
+            if (!data) return;
+            detailsContainer.innerHTML = `
+                <div class="relative">
+                    <button id="close-details" class="absolute top-0 left-0 text-gray-400 hover:text-red-500 transition-colors">
+                        <svg class="h-8 w-8" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2 2m2-2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>
+                    </button>
+                    <h2 class="text-3xl text-purple-700 mb-6 text-center font-extrabold">${data.title}</h2>
+                    <div class="border-t border-purple-200 pt-6">${data.content}</div>
+                </div>`;
+            document.getElementById('close-details').addEventListener('click', hideDetails);
+            detailsContainer.classList.add('active');
+            detailsContainer.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // --- Symptom Spectrum Logic ---
+        const positiveBtn = document.getElementById('positive-symptoms-btn');
+        const negativeBtn = document.getElementById('negative-symptoms-btn');
+        const symptomsDisplay = document.getElementById('symptoms-display-area');
+
+        const symptomsContent = {
+            positive: `
+                <h3 class="text-xl font-bold text-purple-800">علائم مثبت (Positive)</h3>
+                <p class="mt-2 text-gray-700">به معنای "اضافه شدن" تجربیات غیرعادی به واقعیت است.</p>
+                <ul class="list-disc list-inside mt-3 space-y-2">
+                    <li><strong>هذیان‌ها:</strong> انواع گزند و آسیب، بزرگ‌منشی، نیهیلیستی، جسمی یا عشقی.</li>
+                    <li><strong>توهم‌ها:</strong> شامل انواع شنیداری (شایع‌ترین)، دیداری، بویایی، چشایی و لامسه.</li>
+                    <li><strong>گفتار آشفته:</strong> تداعی‌های سست، بی‌ربط‌گویی یا سالاد کلمات.</li>
+                    <li><strong>رفتار بسیار آشفته:</strong> از رفتارهای نابجا و کودکانه تا تحریک‌پذیری غیرقابل پیش‌بینی یا رفتار کاتاتونیک.</li>
+                </ul>`,
+            negative: `
+                <h3 class="text-xl font-bold text-gray-800">علائم منفی (Negative)</h3>
+                <p class="mt-2 text-gray-700">به معنای "کاهش" یا "فقدان" توانایی‌ها و هیجانات طبیعی است.</p>
+                <ul class="list-disc list-inside mt-3 space-y-2">
+                    <li><strong>کاهش ابراز هیجانی:</strong> چهره و صدای بی‌حالت (affective flattening).</li>
+                    <li><strong>بی‌ارادگی (Avolition):</strong> کاهش شدید فعالیت‌های هدفمند و با انگیزه.</li>
+                    <li><strong>آلوژیا (Alogia):</strong> فقر گفتار یا کاهش تولید کلام.</li>
+                    <li><strong>آنهدونیا (Anhedonia):</strong> کاهش توانایی در تجربه لذت از محرک‌های مثبت.</li>
+                    <li><strong>عدم تمایل به اجتماع (Asociality):</strong> عدم علاقه آشکار به تعاملات اجتماعی.</li>
+                </ul>`
+        };
+
+        function showSymptoms(type) {
+            symptomsDisplay.innerHTML = symptomsContent[type];
+            if (type === 'positive') {
+                positiveBtn.classList.add('active');
+                negativeBtn.classList.remove('active');
+            } else {
+                negativeBtn.classList.add('active');
+                positiveBtn.classList.remove('active');
+            }
+        }
+        
+        positiveBtn.addEventListener('click', () => showSymptoms('positive'));
+        negativeBtn.addEventListener('click', () => showSymptoms('negative'));
+        
+        // --- Quiz Logic ---
+        const quizContainer = document.getElementById('quiz-container');
+        const resultContainer = document.getElementById('quiz-result-container');
+        const scoreEl = document.getElementById('quiz-score');
+        const retryBtn = document.getElementById('quiz-retry-btn');
+
+        let userScore = 0;
+        let questionsAnswered = 0;
+
+        const quizData = [
+            {
+                question: "کدام یک از موارد زیر جزء علائم منفی اسکیزوفرنی محسوب می‌شود؟",
+                options: ["توهم شنیداری", "هذیان بزرگ‌منشی", "بی‌ارادگی (Avolition)", "گفتار آشفته"],
+                correct: 2,
+                explanation: "بی‌ارادگی یا کاهش انگیزه، یک علامت منفی است که به معنای فقدان یک عملکرد طبیعی است. سایر گزینه‌ها علائم مثبت هستند."
+            },
+            {
+                question: "حداقل مدت زمان لازم برای علائم مستمر جهت تشخیص اسکیزوفرنی چقدر است؟",
+                options: ["۱ ماه", "۳ ماه", "۶ ماه", "۱ سال"],
+                correct: 2,
+                explanation: "طبق معیار C، نشانه‌های مستمر اختلال باید حداقل به مدت ۶ ماه ادامه داشته باشد."
+            },
+            {
+                question: "طبق معیار A، برای تشخیص اسکیزوفرنی، حداقل یکی از علائم اصلی فرد باید کدام باشد؟",
+                options: ["علائم منفی", "رفتار کاتاتونیک", "هذیان یا توهم", "همه موارد"],
+                correct: 2,
+                explanation: "معیار A تصریح می‌کند که حداقل یکی از علائم اصلی باید هذیان (۱)، توهم (۲) یا گفتار آشفته (۳) باشد."
+            },
+            {
+                question: "کدام گزینه یک علامت منفی نیست و به آشفتگی در کلام اشاره دارد؟",
+                options: ["آلوژیا", "آنهدونیا", "سالاد کلمات", "بی‌ارادگی"],
+                correct: 2,
+                explanation: "سالاد کلمات نوعی گفتار آشفته (علامت مثبت) است، در حالی که آلوژیا (فقر کلام) یک علامت منفی است."
+            },
+            {
+                question: "برای فردی با سابقه اوتیسم، کدام علامت برای تشخیص همزمان اسکیزوفرنی ضروری است؟",
+                options: ["علائم منفی برجسته", "هذیان‌ها یا توهمات برجسته", "رفتار کاتاتونیک", "اختلال عملکرد اجتماعی"],
+                correct: 1,
+                explanation: "طبق معیار F، برای تشخیص همزمان، باید هذیان‌ها یا توهمات برجسته حداقل به مدت یک ماه وجود داشته باشند."
+            }
+        ];
+
+        function renderQuiz() {
+            userScore = 0;
+            questionsAnswered = 0;
+            resultContainer.classList.add('hidden');
+            quizContainer.innerHTML = quizData.map((q, index) => `
+                <div class="quiz-item border-t border-purple-200 pt-6">
+                    <p class="text-xl font-bold mb-4 text-gray-800">${index + 1}. ${q.question}</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        ${q.options.map((opt, optIndex) => `
+                            <button class="quiz-option w-full text-right p-3 border-2 rounded-lg" data-quiz="${index}" data-option="${optIndex}">
+                                ${opt}
+                            </button>
+                        `).join('')}
+                    </div>
+                    <p class="feedback-text mt-3 text-sm text-gray-600 hidden"></p>
+                </div>
+            `).join('');
+        }
+
+        quizContainer.addEventListener('click', (e) => {
+            if (e.target.classList.contains('quiz-option') && !e.target.disabled) {
+                const quizIndex = e.target.dataset.quiz;
+                const optionIndex = parseInt(e.target.dataset.option);
+                const quizItem = quizData[quizIndex];
+                const parent = e.target.closest('.quiz-item');
+                const feedbackEl = parent.querySelector('.feedback-text');
+                const options = parent.querySelectorAll('.quiz-option');
+
+                options.forEach(opt => opt.disabled = true);
+                questionsAnswered++;
+
+                if (optionIndex === quizItem.correct) {
+                    e.target.classList.add('correct');
+                    userScore++;
+                    feedbackEl.innerHTML = `<span class="text-green-700 font-bold">پاسخ صحیح است!</span> ${quizItem.explanation}`;
+                } else {
+                    e.target.classList.add('incorrect');
+                    options[quizItem.correct].classList.add('correct');
+                    feedbackEl.innerHTML = `<span class="text-red-700 font-bold">پاسخ اشتباه است.</span> ${quizItem.explanation}`;
+                }
+                feedbackEl.classList.remove('hidden');
+
+                if (questionsAnswered === quizData.length) {
+                    scoreEl.textContent = `نمره شما: ${userScore} از ${quizData.length}`;
+                    resultContainer.classList.remove('hidden');
+                }
+            }
+        });
+        
+        retryBtn.addEventListener('click', renderQuiz);
+        
+        // Initial Page Load Setup
+        document.addEventListener('DOMContentLoaded', () => {
+             showSymptoms('positive');
+             renderQuiz();
+        });
+
+    </script>
+</body>
+</html>
+
+
